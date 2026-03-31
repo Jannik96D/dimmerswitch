@@ -1,0 +1,381 @@
+blueprint:
+  name: Hue Dimmer Switch 9290023986 – Vollständig anpassbar
+  description: >
+    Blueprint für den Philips Hue Dimmer Switch (Modell 9290023986).
+    Alle 4 Tasten mit je 6 Aktionstypen belegbar (Kurzdruck, Loslassen,
+    Doppelklick, Dreifachklick, Halten, Loslassen nach Halten).
+    Ungenutzte Aktionen einfach leer lassen.
+  domain: automation
+  input:
+
+    # ─── GERÄT ────────────────────────────────────────────────────────────────
+    remote:
+      name: Hue Dimmer Switch
+      description: Dein Hue Dimmer Switch in Home Assistant
+      selector:
+        device:
+          integration: zha
+          manufacturer: Signify Netherlands B.V.
+          model: RWL022
+
+    # ─── TASTE 1 · ON ─────────────────────────────────────────────────────────
+    on_short_press:
+      name: "ON · Kurzdruck"
+      description: "Empfehlung: Steckdose einschalten"
+      default: []
+      selector:
+        action: {}
+
+    on_short_release:
+      name: "ON · Loslassen (nach Kurzdruck)"
+      default: []
+      selector:
+        action: {}
+
+    on_double_press:
+      name: "ON · Doppelklick"
+      default: []
+      selector:
+        action: {}
+
+    on_triple_press:
+      name: "ON · Dreifachklick"
+      default: []
+      selector:
+        action: {}
+
+    on_hold:
+      name: "ON · Gedrückt halten"
+      default: []
+      selector:
+        action: {}
+
+    on_long_release:
+      name: "ON · Loslassen (nach langem Halten)"
+      default: []
+      selector:
+        action: {}
+
+    # ─── TASTE 2 · DIM UP (▲) ─────────────────────────────────────────────────
+    dimup_short_press:
+      name: "DIM UP · Kurzdruck"
+      description: "Empfehlung: Helligkeit erhöhen"
+      default: []
+      selector:
+        action: {}
+
+    dimup_short_release:
+      name: "DIM UP · Loslassen"
+      default: []
+      selector:
+        action: {}
+
+    dimup_double_press:
+      name: "DIM UP · Doppelklick"
+      default: []
+      selector:
+        action: {}
+
+    dimup_triple_press:
+      name: "DIM UP · Dreifachklick"
+      default: []
+      selector:
+        action: {}
+
+    dimup_hold:
+      name: "DIM UP · Gedrückt halten"
+      description: "Empfehlung: Helligkeit kontinuierlich erhöhen"
+      default: []
+      selector:
+        action: {}
+
+    dimup_long_release:
+      name: "DIM UP · Loslassen (nach Halten)"
+      default: []
+      selector:
+        action: {}
+
+    # ─── TASTE 3 · DIM DOWN (▼) ───────────────────────────────────────────────
+    dimdown_short_press:
+      name: "DIM DOWN · Kurzdruck"
+      description: "Empfehlung: Helligkeit verringern"
+      default: []
+      selector:
+        action: {}
+
+    dimdown_short_release:
+      name: "DIM DOWN · Loslassen"
+      default: []
+      selector:
+        action: {}
+
+    dimdown_double_press:
+      name: "DIM DOWN · Doppelklick"
+      default: []
+      selector:
+        action: {}
+
+    dimdown_triple_press:
+      name: "DIM DOWN · Dreifachklick"
+      default: []
+      selector:
+        action: {}
+
+    dimdown_hold:
+      name: "DIM DOWN · Gedrückt halten"
+      description: "Empfehlung: Helligkeit kontinuierlich verringern"
+      default: []
+      selector:
+        action: {}
+
+    dimdown_long_release:
+      name: "DIM DOWN · Loslassen (nach Halten)"
+      default: []
+      selector:
+        action: {}
+
+    # ─── TASTE 4 · OFF ────────────────────────────────────────────────────────
+    off_short_press:
+      name: "OFF · Kurzdruck"
+      description: "Empfehlung: Steckdose + Schreibtischlicht aus"
+      default: []
+      selector:
+        action: {}
+
+    off_short_release:
+      name: "OFF · Loslassen"
+      default: []
+      selector:
+        action: {}
+
+    off_double_press:
+      name: "OFF · Doppelklick"
+      default: []
+      selector:
+        action: {}
+
+    off_triple_press:
+      name: "OFF · Dreifachklick"
+      default: []
+      selector:
+        action: {}
+
+    off_hold:
+      name: "OFF · Gedrückt halten"
+      default: []
+      selector:
+        action: {}
+
+    off_long_release:
+      name: "OFF · Loslassen (nach Halten)"
+      default: []
+      selector:
+        action: {}
+
+# ─── TRIGGER ──────────────────────────────────────────────────────────────────
+trigger:
+  - platform: device
+    domain: zha
+    device_id: !input remote
+    type: remote_button_short_press
+    subtype: turn_on
+    id: on_short_press
+  - platform: device
+    domain: zha
+    device_id: !input remote
+    type: remote_button_short_release
+    subtype: turn_on
+    id: on_short_release
+  - platform: device
+    domain: zha
+    device_id: !input remote
+    type: remote_button_double_press
+    subtype: turn_on
+    id: on_double_press
+  - platform: device
+    domain: zha
+    device_id: !input remote
+    type: remote_button_triple_press
+    subtype: turn_on
+    id: on_triple_press
+  - platform: device
+    domain: zha
+    device_id: !input remote
+    type: remote_button_long_press
+    subtype: turn_on
+    id: on_hold
+  - platform: device
+    domain: zha
+    device_id: !input remote
+    type: remote_button_long_release
+    subtype: turn_on
+    id: on_long_release
+
+  - platform: device
+    domain: zha
+    device_id: !input remote
+    type: remote_button_short_press
+    subtype: dim_up
+    id: dimup_short_press
+  - platform: device
+    domain: zha
+    device_id: !input remote
+    type: remote_button_short_release
+    subtype: dim_up
+    id: dimup_short_release
+  - platform: device
+    domain: zha
+    device_id: !input remote
+    type: remote_button_double_press
+    subtype: dim_up
+    id: dimup_double_press
+  - platform: device
+    domain: zha
+    device_id: !input remote
+    type: remote_button_triple_press
+    subtype: dim_up
+    id: dimup_triple_press
+  - platform: device
+    domain: zha
+    device_id: !input remote
+    type: remote_button_long_press
+    subtype: dim_up
+    id: dimup_hold
+  - platform: device
+    domain: zha
+    device_id: !input remote
+    type: remote_button_long_release
+    subtype: dim_up
+    id: dimup_long_release
+
+  - platform: device
+    domain: zha
+    device_id: !input remote
+    type: remote_button_short_press
+    subtype: dim_down
+    id: dimdown_short_press
+  - platform: device
+    domain: zha
+    device_id: !input remote
+    type: remote_button_short_release
+    subtype: dim_down
+    id: dimdown_short_release
+  - platform: device
+    domain: zha
+    device_id: !input remote
+    type: remote_button_double_press
+    subtype: dim_down
+    id: dimdown_double_press
+  - platform: device
+    domain: zha
+    device_id: !input remote
+    type: remote_button_triple_press
+    subtype: dim_down
+    id: dimdown_triple_press
+  - platform: device
+    domain: zha
+    device_id: !input remote
+    type: remote_button_long_press
+    subtype: dim_down
+    id: dimdown_hold
+  - platform: device
+    domain: zha
+    device_id: !input remote
+    type: remote_button_long_release
+    subtype: dim_down
+    id: dimdown_long_release
+
+  - platform: device
+    domain: zha
+    device_id: !input remote
+    type: remote_button_short_press
+    subtype: turn_off
+    id: off_short_press
+  - platform: device
+    domain: zha
+    device_id: !input remote
+    type: remote_button_short_release
+    subtype: turn_off
+    id: off_short_release
+  - platform: device
+    domain: zha
+    device_id: !input remote
+    type: remote_button_double_press
+    subtype: turn_off
+    id: off_double_press
+  - platform: device
+    domain: zha
+    device_id: !input remote
+    type: remote_button_triple_press
+    subtype: turn_off
+    id: off_triple_press
+  - platform: device
+    domain: zha
+    device_id: !input remote
+    type: remote_button_long_press
+    subtype: turn_off
+    id: off_hold
+  - platform: device
+    domain: zha
+    device_id: !input remote
+    type: remote_button_long_release
+    subtype: turn_off
+    id: off_long_release
+
+# ─── AKTIONEN ─────────────────────────────────────────────────────────────────
+action:
+  - choose:
+      - conditions: "{{ trigger.id == 'on_short_press' }}"
+        sequence: !input on_short_press
+      - conditions: "{{ trigger.id == 'on_short_release' }}"
+        sequence: !input on_short_release
+      - conditions: "{{ trigger.id == 'on_double_press' }}"
+        sequence: !input on_double_press
+      - conditions: "{{ trigger.id == 'on_triple_press' }}"
+        sequence: !input on_triple_press
+      - conditions: "{{ trigger.id == 'on_hold' }}"
+        sequence: !input on_hold
+      - conditions: "{{ trigger.id == 'on_long_release' }}"
+        sequence: !input on_long_release
+
+      - conditions: "{{ trigger.id == 'dimup_short_press' }}"
+        sequence: !input dimup_short_press
+      - conditions: "{{ trigger.id == 'dimup_short_release' }}"
+        sequence: !input dimup_short_release
+      - conditions: "{{ trigger.id == 'dimup_double_press' }}"
+        sequence: !input dimup_double_press
+      - conditions: "{{ trigger.id == 'dimup_triple_press' }}"
+        sequence: !input dimup_triple_press
+      - conditions: "{{ trigger.id == 'dimup_hold' }}"
+        sequence: !input dimup_hold
+      - conditions: "{{ trigger.id == 'dimup_long_release' }}"
+        sequence: !input dimup_long_release
+
+      - conditions: "{{ trigger.id == 'dimdown_short_press' }}"
+        sequence: !input dimdown_short_press
+      - conditions: "{{ trigger.id == 'dimdown_short_release' }}"
+        sequence: !input dimdown_short_release
+      - conditions: "{{ trigger.id == 'dimdown_double_press' }}"
+        sequence: !input dimdown_double_press
+      - conditions: "{{ trigger.id == 'dimdown_triple_press' }}"
+        sequence: !input dimdown_triple_press
+      - conditions: "{{ trigger.id == 'dimdown_hold' }}"
+        sequence: !input dimdown_hold
+      - conditions: "{{ trigger.id == 'dimdown_long_release' }}"
+        sequence: !input dimdown_long_release
+
+      - conditions: "{{ trigger.id == 'off_short_press' }}"
+        sequence: !input off_short_press
+      - conditions: "{{ trigger.id == 'off_short_release' }}"
+        sequence: !input off_short_release
+      - conditions: "{{ trigger.id == 'off_double_press' }}"
+        sequence: !input off_double_press
+      - conditions: "{{ trigger.id == 'off_triple_press' }}"
+        sequence: !input off_triple_press
+      - conditions: "{{ trigger.id == 'off_hold' }}"
+        sequence: !input off_hold
+      - conditions: "{{ trigger.id == 'off_long_release' }}"
+        sequence: !input off_long_release
+
+mode: single
+max_exceeded: silent
